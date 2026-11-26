@@ -1,0 +1,14 @@
+# Backend
+mailmind-api/venv/
+mailmind-api/__pycache__/
+mailmind-api/.env
+mailmind-api/token.json
+
+# Frontend
+mailmind-web/node_modules/
+mailmind-web/.next/
+mailmind-web/.env.local
+
+# General
+*.log
+.DS_Store
