@@ -1,5 +1,5 @@
 import os
-from typing import TypedDict, Optional, List  # <--- ADDED Optional and List HERE
+from typing import TypedDict, Optional, List 
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
@@ -16,9 +16,9 @@ llm = ChatGroq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-# ==========================================
+
 # GRAPH 1: Summarizer
-# ==========================================
+
 class AgentState(TypedDict):
     email_body: str
     summary: str
@@ -40,9 +40,9 @@ builder.add_edge("summarize", END)
 mail_agent = builder.compile()
 
 
-# ==========================================
+
 # GRAPH 2: RAG Drafter
-# ==========================================
+
 PAST_SENT_EMAILS = [
     {
         "context": "Board deck deadline", 
@@ -110,9 +110,8 @@ draft_builder.add_edge("draft", END)
 draft_agent = draft_builder.compile()
 
 
-# ==========================================
 # GRAPH 3: Task Extractor
-# ==========================================
+
 class ExtractedTask(BaseModel):
     title: str = Field(description="Short, actionable task title")
     due_date: Optional[str] = Field(description="ISO format date string or null if no date mentioned")
@@ -127,7 +126,7 @@ class TaskState(TypedDict):
     extracted_tasks: List[dict]
 
 def extract_tasks_node(state: TaskState) -> dict:
-    # Force the LLM to output JSON matching our TaskList schema
+    # Force LLM to output JSON matching our TaskList schema
     structured_llm = llm.with_structured_output(TaskList)
     
     prompt = f"""Analyze the following email and extract all actionable tasks.
