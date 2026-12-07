@@ -43,10 +43,10 @@ class Email(BaseModel):
     class Config:
         populate_by_name = True
 
-# --- In-Memory cache for AI results ---
+# In-Memory cache for AI results
 AI_CACHE = {}
 
-# --- Auth Endpoints ---
+# Auth Endpoints 
 @app.get("/auth/google")
 def auth_google():
     flow = get_flow()
@@ -92,7 +92,7 @@ def extract_body(payload):
         body = base64.urlsafe_b64decode(payload['body']['data']).decode('utf-8')
     return body
 
-# --- Email Endpoints ---
+#  Email Endpoints
 @app.get("/emails")
 def list_emails():
     try:
@@ -156,7 +156,7 @@ def get_email(email_id: str):
     except Exception as e:
         raise HTTPException(status_code=404, detail=str(e))
 
-# --- AI Endpoints ---
+# AI Endpoints
 @app.post("/emails/{email_id}/summary")
 def generate_summary(email_id: str):
     try:
@@ -198,7 +198,7 @@ def generate_draft(email_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# --- Send Email Endpoint ---
+# Send Email Endpoint 
 @app.post("/emails/{email_id}/send")
 def send_email(email_id: str, draft: dict):
     try:
